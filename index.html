@@ -4,24 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TJ Word Salad Generator</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy: #1a2744;
-      --gold: #b89a5e;
-      --paper: #f4f1ec;
-      --smoke: #e8e4de;
-      --ink: #2c2c2c;
-      --muted: #8a8580;
-      --white: #ffffff;
+      --bg:        #1a1f2e;
+      --surface:   #1e2538;
+      --surface2:  #242b40;
+      --border:    rgba(0, 255, 136, 0.12);
+      --border2:   rgba(0, 204, 255, 0.15);
+      --text:      #c8d8e8;
+      --text-dim:  #5a6a88;
+      --text-muted:#8899b8;
+      --green:     #00ff88;
+      --cyan:      #00ccff;
+      --grad:      linear-gradient(90deg, #00ff88, #00ccff);
+      --grad-diag: linear-gradient(135deg, #00ff88, #00ccff);
     }
 
     body {
-      font-family: 'Barlow', sans-serif;
-      background-color: var(--paper);
-      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      background-color: var(--bg);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -29,112 +34,168 @@
       overflow-x: hidden;
     }
 
+    /* ── Scanline texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
     header {
       width: 100%;
-      background-color: var(--navy);
+      background: #141824;
       padding: 0 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 56px;
-      border-bottom: 3px solid var(--gold);
+      height: 52px;
+      position: relative;
+      z-index: 10;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--grad);
     }
 
     .logo {
-      font-family: 'Barlow', sans-serif;
+      font-family: 'IBM Plex Mono', monospace;
       font-weight: 600;
       font-size: 11px;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--white);
+      color: var(--text);
     }
-
-    .logo span { color: var(--gold); }
+    .logo span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
     .header-tag {
       font-size: 10px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--text-dim);
       font-weight: 400;
     }
 
+    /* ── Hero ── */
     .hero {
       width: 100%;
       max-width: 900px;
-      padding: 80px 48px 0;
+      padding: 72px 48px 0;
       text-align: center;
+      position: relative;
+      z-index: 1;
     }
 
     .eyebrow {
       font-size: 10px;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.35em;
       text-transform: uppercase;
-      color: var(--gold);
       font-weight: 500;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(36px, 6vw, 64px);
-      font-weight: 600;
-      color: var(--navy);
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 11vw, 120px);
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+      color: var(--text);
     }
 
-    h1 em {
-      font-style: italic;
-      color: var(--gold);
+    h1 .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .subtitle {
-      font-size: 14px;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      font-weight: 300;
-      margin-bottom: 64px;
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      margin-bottom: 56px;
     }
 
+    /* ── Quote Card ── */
     .card-wrapper {
       width: 100%;
       max-width: 760px;
-      margin: 0 auto 48px;
+      margin: 0 auto 40px;
       padding: 0 48px;
+      position: relative;
+      z-index: 1;
     }
 
     .quote-card {
-      background: var(--white);
-      border: 1px solid var(--smoke);
-      border-top: 4px solid var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--border);
       padding: 52px 56px;
       position: relative;
       min-height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 24px rgba(26, 39, 68, 0.06);
     }
 
-    .quote-mark {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 120px;
-      color: var(--smoke);
+    /* gradient top bar */
+    .quote-card::before {
+      content: '';
       position: absolute;
-      top: -16px;
-      left: 24px;
-      line-height: 1;
-      user-select: none;
-      font-style: italic;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad);
+    }
+
+    /* corner accents */
+    .quote-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 24px; height: 24px;
+      border-bottom: 1px solid var(--green);
+      border-right: 1px solid var(--green);
+    }
+
+    .corner-tl {
+      position: absolute;
+      top: 0; left: 0;
+      width: 24px; height: 24px;
+      border-top: 1px solid var(--cyan);
+      border-left: 1px solid var(--cyan);
+      pointer-events: none;
     }
 
     .quote-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(22px, 3.5vw, 32px);
+      font-family: 'IBM Plex Sans Condensed', sans-serif;
+      font-size: clamp(20px, 3vw, 30px);
       font-style: italic;
-      color: var(--navy);
+      font-weight: 300;
+      color: var(--text);
       line-height: 1.5;
       text-align: center;
       position: relative;
@@ -149,13 +210,12 @@
       display: inline-block;
       width: 2px;
       height: 1.1em;
-      background: var(--gold);
+      background: var(--green);
       margin-left: 3px;
       vertical-align: middle;
       animation: blink 0.75s step-end infinite;
       flex-shrink: 0;
     }
-
     .cursor.hidden { display: none; }
 
     @keyframes blink {
@@ -168,70 +228,88 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 0 2px;
     }
 
     .progress-label {
-      font-size: 10px;
-      letter-spacing: 0.2em;
+      font-size: 9px;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--text-dim);
       white-space: nowrap;
     }
 
     .progress-bar-track {
       flex: 1;
       margin: 0 16px;
-      height: 6px;
-      background: var(--smoke);
+      height: 4px;
+      background: var(--surface2);
       position: relative;
-      border-radius: 3px;
+      border-radius: 2px;
+      overflow: visible;
     }
 
     .progress-bar-fill {
       height: 100%;
-      background: var(--navy);
+      background: var(--grad);
       width: 0%;
       transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-      border-radius: 3px;
+      border-radius: 2px;
       position: relative;
     }
 
-    /* The salad emoji rides the right edge of the fill bar */
     .salad-rider {
       position: absolute;
       right: -14px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 20px;
+      font-size: 18px;
       line-height: 1;
       pointer-events: none;
-      filter: drop-shadow(0 1px 3px rgba(0,0,0,0.18));
+      filter: drop-shadow(0 0 6px rgba(0, 255, 136, 0.6));
     }
 
     .progress-count {
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 0.15em;
-      color: var(--muted);
+      color: var(--text-dim);
       font-weight: 500;
-      min-width: 40px;
+      min-width: 48px;
       text-align: right;
       white-space: nowrap;
     }
 
-    /* ── Button ── */
+    .cycle-note {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: 10px;
+      min-height: 16px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cycle-note.visible { opacity: 1; }
+
+    /* ── Generate Button ── */
     .btn-wrapper {
       display: flex;
       justify-content: center;
       margin-bottom: 48px;
+      position: relative;
+      z-index: 1;
     }
 
     .generate-btn {
-      background: var(--navy);
-      color: var(--white);
+      background: transparent;
+      color: var(--text);
       border: none;
-      font-family: 'Barlow', sans-serif;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.3em;
@@ -239,63 +317,199 @@
       padding: 18px 52px;
       cursor: pointer;
       position: relative;
-      transition: background 0.2s ease, transform 0.1s ease;
+      transition: color 0.2s ease, transform 0.1s ease;
       outline: none;
     }
 
-    .generate-btn::after {
+    /* gradient border via pseudo */
+    .generate-btn::before {
       content: '';
       position: absolute;
       inset: 0;
-      border: 1px solid var(--gold);
-      opacity: 0;
-      transition: opacity 0.2s ease;
+      background: var(--grad);
+      z-index: -1;
+    }
+    .generate-btn::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      background: var(--bg);
+      z-index: -1;
+      transition: background 0.2s ease;
     }
 
-    .generate-btn:hover { background: #243566; }
-    .generate-btn:hover::after { opacity: 1; }
+    .generate-btn:hover::after {
+      background: var(--surface);
+    }
+
+    .generate-btn:hover {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
     .generate-btn:active { transform: scale(0.98); }
     .generate-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.35;
       cursor: not-allowed;
       transform: none;
     }
 
+    /* ── Divider ── */
     .divider {
       width: 100%;
       max-width: 760px;
       height: 1px;
-      background: var(--smoke);
-      margin: 0 auto 32px;
+      background: var(--border);
+      margin: 0 auto 48px;
+      position: relative;
+      z-index: 1;
     }
 
+    /* ── Crowdsource ── */
+    .crowdsource-wrapper {
+      width: 100%;
+      max-width: 760px;
+      padding: 0 48px;
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .crowdsource-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .crowdsource-title {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 600;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .crowdsource-subtitle {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-style: italic;
+      font-family: 'IBM Plex Sans Condensed', sans-serif;
+    }
+
+    .crowdsource-input-row {
+      display: flex;
+      gap: 0;
+      position: relative;
+    }
+
+    /* gradient border on input row */
+    .input-border-wrap {
+      display: flex;
+      flex: 1;
+      position: relative;
+      padding: 1px;
+      background: var(--grad);
+    }
+
+    .crowdsource-input {
+      flex: 1;
+      font-family: 'IBM Plex Sans Condensed', sans-serif;
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text);
+      background: var(--surface);
+      border: none;
+      padding: 14px 20px;
+      outline: none;
+      width: 100%;
+      transition: background 0.2s ease;
+    }
+
+    .crowdsource-input::placeholder {
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    .crowdsource-input:focus {
+      background: var(--surface2);
+    }
+
+    .crowdsource-btn {
+      background: var(--grad);
+      color: #0a0e18;
+      border: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+      white-space: nowrap;
+      outline: none;
+    }
+
+    .crowdsource-btn:hover { opacity: 0.85; }
+    .crowdsource-btn:active { transform: scale(0.98); }
+
+    .toast {
+      margin-top: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      min-height: 20px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+
+    .pool-count {
+      margin-top: 8px;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .pool-count span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 600;
+    }
+
+    /* ── Footer ── */
     footer {
       margin-top: auto;
       padding: 24px 48px;
       text-align: center;
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--text-dim);
+      position: relative;
+      z-index: 1;
+    }
+    footer span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    footer span { color: var(--gold); }
-
-    .cycle-note {
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-      text-align: center;
-      margin-top: 10px;
-      min-height: 16px;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .cycle-note.visible { opacity: 1; }
-
-    /* ── Salad Explosion Particles ── */
+    /* ── Firework Explosion ── */
     .salad-particle {
       position: fixed;
       pointer-events: none;
@@ -306,16 +520,20 @@
       transform-origin: center center;
     }
 
-    @keyframes burst {
+    @keyframes firework-burst {
       0% {
         transform: translate(0px, 0px) scale(0.1) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
         opacity: 1;
       }
-      70% {
+      45% {
+        transform: translate(var(--px), var(--py)) scale(1.1) rotate(var(--pr1));
         opacity: 1;
       }
       100% {
-        transform: translate(var(--tx), var(--ty)) scale(var(--ts)) rotate(var(--tr));
+        transform: translate(var(--fx), var(--fy)) scale(0.7) rotate(var(--pr2));
         opacity: 0;
       }
     }
@@ -324,19 +542,19 @@
 <body>
 
   <header>
-    <div class="logo">TJ <span>|</span> Strategic Communications</div>
+    <div class="logo">TJ <span>// STRATEGIC COMMS</span></div>
     <div class="header-tag">Enterprise Insights Division</div>
   </header>
 
   <div class="hero">
-    <p class="eyebrow">Thought Leadership &bull; Q2 2025</p>
-    <h1>The TJ Word<br /><em>Salad</em> Generator</h1>
-    <p class="subtitle">Synthesizing next-level enterprise value, one insight at a time.</p>
+    <p class="eyebrow">Thought Leadership &bull; Q2 2025 &bull; Unlocked</p>
+    <h1>TJ WORD<br /><span class="grad-text">SALAD</span></h1>
+    <p class="subtitle">Synthesizing next-level enterprise value &mdash; one insight at a time</p>
   </div>
 
   <div class="card-wrapper">
     <div class="quote-card" id="quote-card">
-      <div class="quote-mark">&ldquo;</div>
+      <div class="corner-tl"></div>
       <p class="quote-text" id="quote-text">
         <span class="cursor"></span>
       </p>
@@ -363,12 +581,36 @@
 
   <div class="divider"></div>
 
+  <div class="crowdsource-wrapper">
+    <div class="crowdsource-header">
+      <span class="crowdsource-title">🥗 Contribute to the Bowl</span>
+      <span class="crowdsource-subtitle">Add your own — it'll be socialized into the permanent pool.</span>
+    </div>
+    <div class="crowdsource-input-row">
+      <div class="input-border-wrap">
+        <input
+          class="crowdsource-input"
+          id="crowdsource-input"
+          type="text"
+          placeholder="We should probably loop in the appropriate parties on that..."
+          maxlength="200"
+          onkeydown="handleKey(event)"
+        />
+      </div>
+      <button class="crowdsource-btn" onclick="submitPhrase()">Socialize&nbsp;It</button>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="pool-count" id="pool-count"></div>
+  </div>
+
+  <div class="divider"></div>
+
   <footer>
     &copy; 2025 <span>TJ</span> &mdash; All rights reserved &mdash; Leveraging value since day one
   </footer>
 
 <script>
-  const ALL_PHRASES = [
+  const BASE_PHRASES = [
     "That's all documented and tracked against the workstream.",
     "It's really a function of duration and capacity alignment.",
     "That's captured at the requirements level — it's in the baseline.",
@@ -421,10 +663,37 @@
     "We'll cross that bridge when we get to that stage of the delivery."
   ];
 
-  let queue = [];
-  let shown = 0;
-  let isTyping = false;
-  let typeTimeout = null;
+  const CONFIRMATIONS = [
+    "That's been socialized and added to the pool.",
+    "Logged. We'll action that in the next cycle.",
+    "Consider it tossed into the bowl.",
+    "That's been captured at the phrase level.",
+    "We've looped that into the permanent workstream.",
+    "Visibility confirmed. It's in the queue.",
+    "That's been onboarded into the ecosystem.",
+    "Duly noted and operationalized.",
+    "We've aligned on adding that. It's in.",
+    "That's been absorbed into the broader framework.",
+    "Socialized, validated, and tracked.",
+    "We'll leverage that in an upcoming cycle.",
+  ];
+
+  const STORAGE_KEY = 'tj_user_phrases';
+
+  function loadUserPhrases() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
+  }
+
+  function saveUserPhrases(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+  }
+
+  function getAllPhrases() {
+    return [...BASE_PHRASES, ...loadUserPhrases()];
+  }
+
+  let queue = [], shown = 0, isTyping = false, typeTimeout = null;
 
   function shuffle(arr) {
     const a = [...arr];
@@ -435,51 +704,66 @@
     return a;
   }
 
-  function refillQueue() {
-    queue = shuffle(ALL_PHRASES);
-    shown = 0;
+  function refillQueue() { queue = shuffle(getAllPhrases()); shown = 0; }
+
+  function updatePoolCount() {
+    const user = loadUserPhrases();
+    const el = document.getElementById('pool-count');
+    el.innerHTML = user.length === 0 ? '' :
+      `<span>${user.length}</span> community insight${user.length === 1 ? '' : 's'} currently in the pool.`;
   }
 
   refillQueue();
+  updatePoolCount();
 
-  const quoteEl      = document.getElementById('quote-text');
-  const progressFill = document.getElementById('progress-fill');
-  const progressCount= document.getElementById('progress-count');
-  const cycleNote    = document.getElementById('cycle-note');
-  const btn          = document.getElementById('gen-btn');
-  const quoteCard    = document.getElementById('quote-card');
+  const quoteEl       = document.getElementById('quote-text');
+  const progressFill  = document.getElementById('progress-fill');
+  const progressCount = document.getElementById('progress-count');
+  const cycleNote     = document.getElementById('cycle-note');
+  const btn           = document.getElementById('gen-btn');
+  const quoteCard     = document.getElementById('quote-card');
+  const toastEl       = document.getElementById('toast');
 
-  /* ── Salad Explosion ── */
-  function launchSaladExplosion() {
+  /* ── Firework Explosion ── */
+  function launchFireworks() {
     const rect = quoteCard.getBoundingClientRect();
     const ox = rect.left + rect.width  / 2;
     const oy = rect.top  + rect.height / 2;
     const count = 200;
+    const gravity = 180;
 
     for (let i = 0; i < count; i++) {
       const el = document.createElement('span');
       el.className = 'salad-particle';
       el.textContent = '🥗';
 
-      const size = 12 + Math.random() * 24;
+      const size = 10 + Math.random() * 22;
       el.style.fontSize = size + 'px';
       el.style.left = ox + 'px';
       el.style.top  = oy + 'px';
 
-      const angle = Math.random() * 2 * Math.PI;
-      const dist  = 80 + Math.random() * 380;
-      const tx    = Math.cos(angle) * dist;
-      const ty    = Math.sin(angle) * dist - Math.random() * 60;
-      const ts    = 0.4 + Math.random() * 1.4;
-      const tr    = (Math.random() - 0.5) * 900;
-      const dur   = 600 + Math.random() * 700;
-      const delay = Math.random() * 100;
+      // Peak position — spread out in all directions, slight upward bias
+      const angle   = Math.random() * 2 * Math.PI;
+      const dist    = 60 + Math.random() * 260;
+      const px      = Math.cos(angle) * dist;
+      const py      = Math.sin(angle) * dist - (40 + Math.random() * 80);
 
-      el.style.setProperty('--tx', tx + 'px');
-      el.style.setProperty('--ty', ty + 'px');
-      el.style.setProperty('--ts', ts);
-      el.style.setProperty('--tr', tr + 'deg');
-      el.style.animation = `burst ${dur}ms cubic-bezier(0.15, 0.5, 0.4, 1) ${delay}ms forwards`;
+      // Final position — gravity pulls further down from peak
+      const fx      = px + (Math.random() - 0.5) * 40;
+      const fy      = py + gravity + Math.random() * gravity;
+
+      const pr1     = (Math.random() - 0.5) * 360;
+      const pr2     = pr1 + (Math.random() - 0.5) * 360;
+      const dur     = 900 + Math.random() * 800;
+      const delay   = Math.random() * 120;
+
+      el.style.setProperty('--px', px + 'px');
+      el.style.setProperty('--py', py + 'px');
+      el.style.setProperty('--fx', fx + 'px');
+      el.style.setProperty('--fy', fy + 'px');
+      el.style.setProperty('--pr1', pr1 + 'deg');
+      el.style.setProperty('--pr2', pr2 + 'deg');
+      el.style.animation = `firework-burst ${dur}ms cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms forwards`;
 
       document.body.appendChild(el);
       setTimeout(() => el.remove(), dur + delay + 50);
@@ -499,18 +783,16 @@
         typeTimeout = setTimeout(step, 22);
       } else {
         cursor.classList.add('hidden');
-        launchSaladExplosion();
+        launchFireworks();
         if (onDone) onDone();
       }
     }
-
     step();
   }
 
   /* ── Generate ── */
   function generate() {
     if (isTyping) clearTimeout(typeTimeout);
-
     cycleNote.classList.remove('visible');
 
     if (queue.length === 0) {
@@ -521,19 +803,44 @@
 
     const phrase = queue.shift();
     shown++;
-
-    const pct = (shown / ALL_PHRASES.length) * 100;
-    progressFill.style.width = pct + '%';
-    progressCount.textContent = shown + ' / ' + ALL_PHRASES.length;
+    const total = getAllPhrases().length;
+    progressFill.style.width = (shown / total * 100) + '%';
+    progressCount.textContent = shown + ' / ' + total;
 
     btn.disabled = true;
     isTyping = true;
-
-    typeText(phrase, () => {
-      isTyping = false;
-      btn.disabled = false;
-    });
+    typeText(phrase, () => { isTyping = false; btn.disabled = false; });
   }
+
+  /* ── Crowdsource ── */
+  let toastTimeout = null;
+
+  function submitPhrase() {
+    const input = document.getElementById('crowdsource-input');
+    const raw = input.value.trim();
+    if (!raw) return;
+
+    const existing = loadUserPhrases();
+    existing.push(raw);
+    saveUserPhrases(existing);
+
+    const insertAt = Math.min(Math.floor(Math.random() * 5), queue.length);
+    queue.splice(insertAt, 0, raw);
+
+    if (shown > 0) progressCount.textContent = shown + ' / ' + getAllPhrases().length;
+
+    const msg = CONFIRMATIONS[Math.floor(Math.random() * CONFIRMATIONS.length)];
+    toastEl.textContent = '> ' + msg;
+    toastEl.classList.add('visible');
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toastEl.classList.remove('visible'), 3500);
+
+    updatePoolCount();
+    input.value = '';
+    input.focus();
+  }
+
+  function handleKey(e) { if (e.key === 'Enter') submitPhrase(); }
 </script>
 </body>
 </html>
